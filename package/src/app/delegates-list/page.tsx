@@ -9,7 +9,8 @@ type Delegate = {
 };
 
 export default function Page1() {
-    const LIST_DISABLED = false;
+    const LIST_DISABLED =
+        process.env.NEXT_PUBLIC_LIST_DISABLED?.toLowerCase() === "true";
 
     const [rows, setRows] = useState<Delegate[]>([]);
     const [loading, setLoading] = useState(true);
