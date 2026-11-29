@@ -10,7 +10,8 @@ type Attendee = {
 };
 
 export default function Directory() {
-    const SUBMIT_DISABLED = false;
+    const SUBMIT_DISABLED =
+        process.env.NEXT_PUBLIC_SUBMIT_DISABLED?.toLowerCase() === "true";
 
     const formik = useFormik({
         initialValues: {
